@@ -1,0 +1,32 @@
+La classe MotionSensor
+
+Il sensore PIR, all’interno della libreria GPIOZero, appartiene alla classe dei dispositivi di input (SmoothedInputDevice). Il costruttore della classe ha la seguente sintassi:
+
+MotionSensor(pin=None,
+             pull_up=False,
+             active_state=None,
+             queue_len=1,
+             sample_rate=10,
+             threshold=0.5,
+             partial=False,
+             pin_factory=None)
+
+Copy
+
+    pin: è un parametro obbligatorio di tipo integer che rappresenta il numero del pin in numerazione BCM a cui è collegato il sensore PIR;
+    pull_up: è parametro facoltativo di tipo boolean che abilita la resistenza interna di Pull-Down (False di default) o quella di Pull-Up (True);
+    active_state: è parametro facoltativo di tipo boolean. Utile in caso in cui si imposti pull_up a None. Se impostato a True lo stato del pin software segue quello del pin hardware (ad esempio pin hardware True implica pin software True). Se impostato a False lo stato del pin software è opposto allo stato del pin hardware (ad esempio pin hardware True implica pin software False). Se il parametro pull_up è impostato a un valore boolean, allora active_state viene impostato automaticamente al valore corretto;
+    queue_len: è un parametro facoltativo di tipo integer che rappresenta la lunghezza della coda utilizzata per memorizzare le letture passate del sensore. Di default è impostato a 1 (in pratica la coda risulta disabilitata). Nel caso in cui il sensore PIR sia instabile può essere utile aumentare il valore di questo parametro;
+    sample_rate: è un parametro facoltativo di tipo integer che rappresenta il numero di letture per secondo operate dal sensore. Di default è impostato a 100. Normalmente non è necessario modificare questo parametro;
+    threshold: è un parametro facoltativo di tipo float che rappresenta la soglia, calcolata sulla media dei valori presenti nella coda interna, oltre la quale il sensore è considerato attivo. Normalmente non è necessario modificare questo parametro;
+    partial: è un parametro facoltativo di tipo boolean impostato per default a False. Quando è impostato a False il valore della proprietà is_active viene restituito solo nel caso in cui la coda interna sia piena (lettura bloccante). Qualora sia impostato a True la lettura è non bloccante quindi il valore is_active viene calcolato solo con i valori presenti nella coda interna senza attendere il suo riempimento;
+    pin_factory: è un parametro facoltativo solo per uso avanzato. Permette di specificare un GPIO pin factory differente da quella fornita da GPIOZero.
+
+I metodi e le proprietà più importanti della classe sono i
+
+is_active 	Restituisce lo stato del sensore PIR in funzione del parametro active_state impostato nel costruttore.
+wait_for_motion(timeout=None) 	Sospende il programma fino a quando il sensore non diventa attivo o il timeout è scaduto.
+wait_for_no_motion(timeout=None) 	Sospende il programma fino a quando il sensore diventa inattivo o il timeout è scaduto.
+motion_detected 	Restituisce un valore True se il sensore ha captato un movimento altrimenti restituisce False.
+when_motion 	Funzione che viene eseguita quando il sensore cambia stato da inattivo ad attivo (rilevamento di movimento).
+when_no_motion 	Funzione che viene eseguita quando il sensore cambia stato da attivo ad inattivo (rilevamento di assenza movimento).
